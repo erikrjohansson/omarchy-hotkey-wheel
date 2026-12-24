@@ -6,7 +6,7 @@ Omarchy actions, any of your keybindings, or your own commands. You edit them
 from a drawer in the bar, and the wheel uses your theme's menu colours,
 border and fonts.
 
-![Hotkey Wheel open over the desktop, pointing at Color picker](preview.png)
+![Hotkey Wheel open over the desktop, pointing at Browser](preview.png)
 
 ## Use
 
