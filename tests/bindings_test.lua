@@ -74,6 +74,10 @@ check(#W.timers == 1 and not W.timers[1].enabled, "hold timer starts off")
 local hold, release = find("mouse:274", true), nil
 for _, b in ipairs(W.binds) do if b.opts.release then release = b end end
 
+-- Hyprland skips a plain release bind once another key or button was released
+-- during the hold; a transparent one still fires.
+check(release.opts.transparent and release.opts.non_consuming and release.opts.ignore_mods, "release survives other releases")
+
 -- A hold: on while open, off after; nothing new is bound.
 hold.fn()
 check(sent("hold ") and last():sub(-10) == " 10.0 20.0", "hold event: " .. last())
@@ -186,6 +190,17 @@ local before_reload = last():match("hold (%S+)")
 load('{"version":1,"trigger":"middle"}')
 find("mouse:274", true).fn()
 check(last():match("hold (%S+)") ~= before_reload, "a reload doesn't reuse a gesture token")
+
+-- A bind the user's config removed after load is left alone; the rest work.
+load('{"version":1,"trigger":"middle"}')
+p = protection()
+setmetatable(p.ESCAPE, { __tostring = function() return "HL.Keybind(expired)" end })
+p.ESCAPE.set_enabled = function() error("an expired bind was used") end
+find("mouse:274", true).fn()
+fire("layer.opened", "omarchy-hotkey-wheel")
+check(p["mouse:273"].enabled and p["mouse:272"].enabled, "other binds still switch on")
+fire("layer.closed", "omarchy-hotkey-wheel")
+check(not p["mouse:273"].enabled, "and off")
 
 -- Back trigger: the other three buttons are covered.
 load('{"version":1,"trigger":"back"}')

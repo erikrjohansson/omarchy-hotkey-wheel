@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Shapes
 import qs.Commons
+import qs.Commons as Commons
 
 Item {
     id: root
@@ -18,12 +19,12 @@ Item {
     readonly property real inner: radius * 0.40
     readonly property real labelRadius: radius * 0.71
     // Same border as Omarchy's own menu: theme colour or gradient, alpha and width.
-    readonly property var borderSpec: Border.surfaceSpec("menu", "border", Color.menu.border, Math.max(1, Style.space(2)))
+    readonly property var borderSpec: Border.surfaceSpec("menu", "border", Commons.Color.menu.border, Math.max(1, Style.space(2)))
     readonly property real borderWidth: Border.uniformWidth(borderSpec)
     readonly property real hubRadius: inner - Style.space(5)
-    readonly property string palette: [Color.menu.background, Color.menu.text, borderSpec.color, borderWidth,
+    readonly property string palette: [Commons.Color.menu.background, Commons.Color.menu.text, borderSpec.color, borderWidth,
         borderSpec.gradient.colors.join(","), borderSpec.gradient.angle,
-        Color.menu.selectedBackground, Color.menu.selectedText, Color.accent].join("|")
+        Commons.Color.menu.selectedBackground, Commons.Color.menu.selectedText, Commons.Color.accent].join("|")
     width: radius * 2
     height: width
     onPaletteChanged: ring.requestPaint()
@@ -51,12 +52,12 @@ Item {
                 ctx.arc(root.radius, root.radius, root.radius - edge, start, end)
                 ctx.arc(root.radius, root.radius, root.inner, end, start, true)
                 ctx.closePath()
-                ctx.fillStyle = Color.menu.background
+                ctx.fillStyle = Commons.Color.menu.background
                 ctx.fill()
                 if (i === root.selected) {
-                    ctx.fillStyle = Color.menu.selectedBackground
+                    ctx.fillStyle = Commons.Color.menu.selectedBackground
                     ctx.fill()
-                    ctx.strokeStyle = Color.accent
+                    ctx.strokeStyle = Commons.Color.accent
                     ctx.lineWidth = Math.max(2, root.borderWidth)
                     ctx.stroke()
                 } else if (root.borderWidth > 0) {
@@ -70,7 +71,7 @@ Item {
             }
             ctx.beginPath()
             ctx.arc(root.radius, root.radius, root.hubRadius, 0, 2 * Math.PI)
-            ctx.fillStyle = Color.menu.background
+            ctx.fillStyle = Commons.Color.menu.background
             ctx.fill()
             ctx.strokeStyle = border
             ctx.lineWidth = root.borderWidth
@@ -97,7 +98,7 @@ Item {
             required property int index
             required property var modelData
             readonly property real angle: -Math.PI / 2 + index * Math.PI * 2 / root.actions.length
-            readonly property color ink: index === root.selected ? Color.menu.selectedText : Color.menu.text
+            readonly property color ink: index === root.selected ? Commons.Color.menu.selectedText : Commons.Color.menu.text
             // Narrower when many slots share the ring, so labels never touch.
             width: Math.min(root.radius * 0.44, 2 * root.labelRadius * Math.sin(Math.PI / root.actions.length)
                             * (root.actions.length > 8 ? 1 : 0.9))
@@ -145,7 +146,7 @@ Item {
         rotation: isFinite(root.pointerAngle) ? root.pointerAngle * 180 / Math.PI : 0
         Behavior on rotation { RotationAnimation { duration: 60; direction: RotationAnimation.Shortest } }
         ShapePath {
-            strokeColor: Color.menu.selectedText
+            strokeColor: Commons.Color.menu.selectedText
             strokeWidth: Math.max(4, root.borderWidth + 3)
             fillColor: "transparent"
             capStyle: ShapePath.RoundCap
@@ -176,7 +177,7 @@ Item {
                 visible: root.selected < 0 && !root.editing
                 text: "󰄦"
                 textFormat: Text.PlainText
-                color: Color.menu.text
+                color: Commons.Color.menu.text
                 opacity: 0.3
                 font.family: Style.font.family
                 font.pixelSize: Style.space(34)
@@ -192,7 +193,7 @@ Item {
                 horizontalAlignment: Text.AlignHCenter
                 font.family: Style.font.menuFamily
                 font.pixelSize: Style.font.body
-                color: Color.menu.text
+                color: Commons.Color.menu.text
             }
             Text {
                 width: parent.width
@@ -202,7 +203,7 @@ Item {
                 horizontalAlignment: Text.AlignHCenter
                 font.family: Style.font.menuFamily
                 font.pixelSize: Style.font.caption
-                color: Color.menu.text
+                color: Commons.Color.menu.text
                 opacity: 0.6
             }
         }

@@ -4,6 +4,7 @@ import Quickshell.Io
 import Quickshell.Wayland
 import Quickshell.Hyprland
 import qs.Commons
+import qs.Commons as Commons
 import "Actions.js" as Actions
 
 Item {
@@ -39,10 +40,14 @@ Item {
     property point steeredAt: Qt.point(NaN, NaN)
     property string configPath: (Quickshell.env("XDG_CONFIG_HOME") || Quickshell.env("HOME") + "/.config")
                                 + "/omarchy/extensions/hotkey-wheel.json"
-    readonly property real radius: Math.min(Style.space(218), Math.min(panel.width, panel.height) / 2 - Style.space(20))
+    // The panel covers its screen; the screen's size is known at once, the
+    // panel's only when it has opened, which a quick flick can beat.
+    readonly property real areaWidth: targetScreen ? targetScreen.width : panel.width
+    readonly property real areaHeight: targetScreen ? targetScreen.height : panel.height
+    readonly property real radius: Math.min(Style.space(218), Math.min(areaWidth, areaHeight) / 2 - Style.space(20))
     readonly property real innerRadius: radius * 0.40
-    readonly property real centerX: Actions.center(originX, radius + Style.space(8), panel.width)
-    readonly property real centerY: Actions.center(originY, radius + Style.space(8), panel.height)
+    readonly property real centerX: Actions.center(originX, radius + Style.space(8), areaWidth)
+    readonly property real centerY: Actions.center(originY, radius + Style.space(8), areaHeight)
     readonly property var activeAction: selected >= 0 ? actions[selected] : null
 
     function open(payloadJson) {
@@ -312,7 +317,7 @@ Item {
         // 0.56. Keep hold mode pointer-only so its release binding survives.
         WlrLayershell.keyboardFocus: root.opened && !root.holding ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
 
-        Rectangle { anchors.fill: parent; color: Color.menu.scrim }
+        Rectangle { anchors.fill: parent; color: Commons.Color.menu.scrim }
 
         Item {
             id: keyCatcher

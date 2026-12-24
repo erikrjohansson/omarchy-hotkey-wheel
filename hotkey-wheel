@@ -31,12 +31,17 @@ fail() {
 }
 
 # --- Keybinding records ------------------------------------------------------
-# Reuses omarchy-menu-keybindings by sourcing everything before its entry
-# point. If that line ever changes, fail instead of sourcing the menu, which
-# would open it.
+# Newer Omarchy versions print them with omarchy-menu-keybindings --records.
+# The script is checked for that option first: one that doesn't know it would
+# open the menu. Older versions are reused by sourcing everything before the
+# script's entry point; if that line isn't there either, fail.
 records() {
   local script menu='^if \[\[ \$1 == "--print"'
   script=$(command -v omarchy-menu-keybindings) || fail "omarchy-menu-keybindings not found"
+  if grep -qF -- '== "--records"' "$script"; then
+    "$script" --records
+    return
+  fi
   grep -q "$menu" "$script" || fail "omarchy-menu-keybindings changed; cannot read its binds"
   source <(sed "/$menu/,\$d" "$script")
   declare -F output_binding_records >/dev/null || fail "omarchy-menu-keybindings changed; cannot read its binds"
@@ -166,12 +171,13 @@ state() {
   # Lua binds report them, with modifiers spelled out). While the wheel is
   # loaded, bindings.lua keeps one unnamed bind on each other mouse button
   # (switched off until a hold); those are the wheel's own, not conflicts.
+  # Hyprland 0.56 reports a Lua function bind as __lua, 0.57 as "function: 0x…".
   local own
   own=$(awk -F '\t' '$3 == "Hotkey Wheel (release)" { print $2; exit }' <<<"$list")
   awk -F '\t' -v own="$own" '
     $3 ~ /^Hotkey Wheel/ { next }
     { key = $2; sub(/^.* \+ /, "", key) }
-    own != "" && $1 == 0 && $3 == "" && $4 == "__lua" && key ~ /^mouse:27[2456]$/ && key != own && !(key in skipped) {
+    own != "" && $1 == 0 && $3 == "" && ($4 == "__lua" || $4 ~ /^function: 0x/) && key ~ /^mouse:27[2456]$/ && key != own && !(key in skipped) {
       skipped[key] = 1; next
     }
     { what = $3 == "" ? "another binding" : $3 }

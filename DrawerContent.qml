@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Controls
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "Actions.js" as Actions
 
@@ -20,7 +21,7 @@ Column {
         meta: drawer.setupState === "not-setup" ? "Not set up yet"
             : (drawer.saved.enabled ? Actions.triggerLabel(drawer.saved.trigger) : "Off")
               + " · " + drawer.draft.slots + " slots"
-        foreground: Color.popups.text
+        foreground: Commons.Color.popups.text
         fontFamily: Style.font.menuFamily
         iconOpacity: drawer.saved.enabled ? 1 : 0.5
         // Off gives the button back to your apps; the slots are kept.
@@ -31,7 +32,7 @@ Column {
                              && !drawerContent.drawer.helperBusy
                 busy: drawerContent.drawer.helperBusy
                 opacity: drawerContent.drawer.setupState === "setup" ? 1 : 0.5
-                foreground: Color.popups.text
+                foreground: Commons.Color.popups.text
                 onToggled: drawerContent.drawer.setEnabled(!drawerContent.drawer.saved.enabled)
             }
         }
@@ -39,7 +40,7 @@ Column {
             Text {
                 text: "󰄦"
                 textFormat: Text.PlainText
-                color: Color.popups.text
+                color: Commons.Color.popups.text
                 font.family: Style.font.family
                 font.pixelSize: Style.font.display
             }
@@ -115,7 +116,7 @@ Column {
                     anchors.horizontalCenter: parent.horizontalCenter
                     text: parent.action ? parent.action.icon : ""
                     textFormat: Text.PlainText
-                    color: Color.accent
+                    color: Commons.Color.accent
                     font.family: Style.font.family
                     font.pixelSize: Style.space(25)
                 }
@@ -123,7 +124,7 @@ Column {
                     anchors.horizontalCenter: parent.horizontalCenter
                     text: parent.action ? parent.action.label : ""
                     textFormat: Text.PlainText
-                    color: Color.accent
+                    color: Commons.Color.accent
                     font.family: Style.font.menuFamily
                     font.pixelSize: Style.font.caption
                 }
@@ -140,7 +141,7 @@ Column {
                 anchors { left: parent.left; right: setupButton.left; rightMargin: Style.spacing.md; verticalCenter: parent.verticalCenter }
                 text: "The wheel can't open from your mouse yet. Set up adds one line to ~/.config/hypr/bindings.lua and reloads Hyprland."
                 wrapMode: Text.Wrap
-                color: Color.popups.text
+                color: Commons.Color.popups.text
                 font { family: Style.font.menuFamily; pixelSize: Style.font.body }
             }
             Button {
@@ -155,7 +156,7 @@ Column {
 
         PanelSectionHeader {
             text: "OPEN WITH"
-            foreground: Color.popups.text
+            foreground: Commons.Color.popups.text
             fontFamily: Style.font.menuFamily
         }
         Item {
@@ -170,7 +171,7 @@ Column {
                 })
                 value: drawer.saved.trigger
                 focusable: false
-                foreground: Color.popups.text
+                foreground: Commons.Color.popups.text
                 fontFamily: Style.font.menuFamily
                 enabled: drawer.saved.enabled && !drawer.saving && !drawer.helperBusy
                 onChanged: function(value) { drawer.setTrigger(value) }
@@ -184,14 +185,14 @@ Column {
                 + taken.join(", ") + ". Both run when you press it, so pick another button or remove that binding." : "")
             textFormat: Text.PlainText
             wrapMode: Text.Wrap
-            color: drawer.setupError ? Color.urgent : Color.popups.text
+            color: drawer.setupError ? Commons.Color.urgent : Commons.Color.popups.text
             opacity: drawer.setupError ? 1 : 0.7
             font { family: Style.font.menuFamily; pixelSize: Style.font.caption }
         }
 
         PanelSectionHeader {
             text: "SLOTS"
-            foreground: Color.popups.text
+            foreground: Commons.Color.popups.text
             fontFamily: Style.font.menuFamily
         }
         Item {
@@ -203,7 +204,7 @@ Column {
                 options: Actions.slotCounts.map(function(n) { return { value: String(n), label: String(n) } })
                 value: String(drawer.draft.slots)
                 focusable: false
-                foreground: Color.popups.text
+                foreground: Commons.Color.popups.text
                 fontFamily: Style.font.menuFamily
                 onChanged: function(value) { drawer.setSlots(Number(value)) }
             }
@@ -211,14 +212,14 @@ Column {
             Text {
                 anchors { right: namesSwitch.left; rightMargin: Style.spacing.sm; verticalCenter: parent.verticalCenter }
                 text: "Show names"
-                color: Color.popups.text
+                color: Commons.Color.popups.text
                 font { family: Style.font.menuFamily; pixelSize: Style.font.body }
             }
             ToggleSwitch {
                 id: namesSwitch
                 anchors { right: parent.right; verticalCenter: parent.verticalCenter }
                 checked: drawer.draft.labels
-                foreground: Color.popups.text
+                foreground: Commons.Color.popups.text
                 onToggled: drawer.setLabels(!drawer.draft.labels)
             }
         }
@@ -229,7 +230,7 @@ Column {
             text: drawer.configError
             textFormat: Text.PlainText
             wrapMode: Text.Wrap
-            color: Color.urgent
+            color: Commons.Color.urgent
             font { family: Style.font.menuFamily; pixelSize: Style.font.body }
         }
 

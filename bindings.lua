@@ -71,8 +71,12 @@ end
 local cancel_binds, held_binds = {}, {}
 local hold_timer
 
+-- If the user's config unbinds one of these keys after this file ran, our bind
+-- on it is gone too, and Hyprland 0.56 can't take any call on it but tostring.
 local function protect(binds, on)
-  for _, binding in ipairs(binds) do binding:set_enabled(on) end
+  for _, binding in ipairs(binds) do
+    if tostring(binding) ~= "HL.Keybind(expired)" then binding:set_enabled(on) end
+  end
 end
 
 -- Everything off: the protection binds and the hold timer.
@@ -107,13 +111,16 @@ if enabled then
 
   -- Ignores modifiers so pressing Shift mid-gesture cannot strand the wheel, and
   -- passes the release on so the button keeps working in apps otherwise.
+  -- Transparent, because Hyprland skips a plain release bind once another key
+  -- or button was released during the hold.
   hl.bind(trigger.button, function()
     if gesture ~= "" then
       at_cursor("release " .. gesture)
       gesture = ""
       protect(held_binds, false)
     end
-  end, { release = true, ignore_mods = true, non_consuming = true, description = "Hotkey Wheel (release)" })
+  end, { release = true, ignore_mods = true, non_consuming = true, transparent = true,
+       description = "Hotkey Wheel (release)" })
 
   for _, button in ipairs(other_buttons) do
     if button ~= trigger.button then

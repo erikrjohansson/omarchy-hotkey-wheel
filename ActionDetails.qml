@@ -3,6 +3,7 @@ import QtQuick.Controls
 import Quickshell
 import Quickshell.Io
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "Actions.js" as Actions
 
@@ -15,8 +16,8 @@ import "Actions.js" as Actions
 BorderSurface {
     id: root
     radius: Style.cornerRadius
-    color: Color.menu.background
-    borderSpec: Border.surfaceSpec("menu", "border", Color.menu.border, Math.max(1, Style.space(2)))
+    color: Commons.Color.menu.background
+    borderSpec: Border.surfaceSpec("menu", "border", Commons.Color.menu.border, Math.max(1, Style.space(2)))
     padding: Style.spacing.panelPadding
     implicitHeight: contentTopInset + contentBottomInset + heading.implicitHeight + info.implicitHeight
                     + footer.implicitHeight + Style.spacing.md * 2
@@ -167,7 +168,7 @@ cat -- "$snap"', "_", readFor, String(root.scriptLimit)]
                     id: glyph
                     text: root.action ? root.action.icon : ""
                     textFormat: Text.PlainText
-                    color: Color.menu.text
+                    color: Commons.Color.menu.text
                     font { family: Style.font.family; pixelSize: Style.font.title }
                 }
                 Text {
@@ -175,7 +176,7 @@ cat -- "$snap"', "_", readFor, String(root.scriptLimit)]
                     text: root.action ? root.action.label : ""
                     textFormat: Text.PlainText
                     elide: Text.ElideRight
-                    color: Color.menu.text
+                    color: Commons.Color.menu.text
                     font { family: Style.font.menuFamily; pixelSize: Style.font.title }
                 }
             }
@@ -186,7 +187,7 @@ cat -- "$snap"', "_", readFor, String(root.scriptLimit)]
                 TextField {
                     id: labelEdit
                     width: parent.width - iconEdit.width - parent.spacing
-                    foreground: Color.menu.text
+                    foreground: Commons.Color.menu.text
                     placeholderText: "Name"
                     maximumLength: 64
                     onAccepted: root.finishEditing()
@@ -194,7 +195,7 @@ cat -- "$snap"', "_", readFor, String(root.scriptLimit)]
                 TextField {
                     id: iconEdit
                     width: Style.space(124)
-                    foreground: Color.menu.text
+                    foreground: Commons.Color.menu.text
                     placeholderText: "Icon (auto)"
                     maximumLength: 16
                     onAccepted: root.finishEditing()
@@ -202,7 +203,7 @@ cat -- "$snap"', "_", readFor, String(root.scriptLimit)]
             }
             Text {
                 text: root.confirm ? "󰐕  New action · not saved yet" : "󰆓  Custom action"
-                color: Color.menu.text
+                color: Commons.Color.menu.text
                 opacity: 0.6
                 font { family: Style.font.menuFamily; pixelSize: Style.font.caption }
             }
@@ -223,14 +224,14 @@ cat -- "$snap"', "_", readFor, String(root.scriptLimit)]
 
                 Text {
                     text: "What it does when you pick it"
-                    color: Color.menu.text
+                    color: Commons.Color.menu.text
                     font { family: Style.font.menuFamily; pixelSize: Style.font.body; bold: true }
                 }
                 TextField {
                     id: descriptionEdit
                     visible: root.editing
                     width: parent.width
-                    foreground: Color.menu.text
+                    foreground: Commons.Color.menu.text
                     placeholderText: "What it does when you pick it (optional)"
                     maximumLength: Actions.descriptionLimit
                     onAccepted: root.finishEditing()
@@ -242,7 +243,7 @@ cat -- "$snap"', "_", readFor, String(root.scriptLimit)]
                         : "No description. It runs the command below."
                     textFormat: Text.PlainText
                     wrapMode: Text.Wrap
-                    color: Color.menu.text
+                    color: Commons.Color.menu.text
                     opacity: root.action && root.action.description ? 1 : 0.6
                     font { family: Style.font.menuFamily; pixelSize: Style.font.body }
                 }
@@ -250,7 +251,7 @@ cat -- "$snap"', "_", readFor, String(root.scriptLimit)]
                 Item { width: 1; height: Style.spacing.md }
                 Text {
                     text: "Command"
-                    color: Color.menu.text
+                    color: Commons.Color.menu.text
                     font { family: Style.font.menuFamily; pixelSize: Style.font.body; bold: true }
                 }
                 Rectangle {
@@ -266,7 +267,7 @@ cat -- "$snap"', "_", readFor, String(root.scriptLimit)]
                         text: root.action ? (root.action.command || "(empty: the slot does nothing)") : ""
                         textFormat: Text.PlainText
                         wrapMode: Text.WrapAnywhere
-                        color: Color.menu.text
+                        color: Commons.Color.menu.text
                         opacity: 0.85
                         font { family: Style.font.family; pixelSize: Style.font.caption }
                     }
@@ -280,7 +281,7 @@ cat -- "$snap"', "_", readFor, String(root.scriptLimit)]
                         text: "󰀦  " + modelData
                         textFormat: Text.PlainText
                         wrapMode: Text.Wrap
-                        color: Color.urgent
+                        color: Commons.Color.urgent
                         font { family: Style.font.menuFamily; pixelSize: Style.font.caption }
                     }
                 }
@@ -296,20 +297,20 @@ cat -- "$snap"', "_", readFor, String(root.scriptLimit)]
                         Text {
                             anchors.verticalCenter: parent.verticalCenter
                             text: root.scriptOpen ? "󰅀" : "󰅂"
-                            color: Color.menu.text
+                            color: Commons.Color.menu.text
                             font { family: Style.font.family; pixelSize: Style.font.body }
                         }
                         Text {
                             id: scriptTitle
                             text: "Script"
-                            color: Color.menu.text
+                            color: Commons.Color.menu.text
                             font { family: Style.font.menuFamily; pixelSize: Style.font.body; bold: true }
                         }
                         Text {
                             anchors.baseline: scriptTitle.baseline
                             text: root.scriptState === "loading" ? "reading…" : root.scriptState === "hidden" ? "not shown"
                                 : root.scriptLines === 1 ? "1 line" : root.scriptLines + " lines"
-                            color: Color.menu.text
+                            color: Commons.Color.menu.text
                             opacity: 0.55
                             font { family: Style.font.menuFamily; pixelSize: Style.font.caption }
                         }
@@ -325,7 +326,7 @@ cat -- "$snap"', "_", readFor, String(root.scriptLimit)]
                     width: parent.width
                     text: "󰀦  The script has invisible or right-to-left characters, so what you read may not be what runs."
                     wrapMode: Text.Wrap
-                    color: Color.urgent
+                    color: Commons.Color.urgent
                     font { family: Style.font.menuFamily; pixelSize: Style.font.caption }
                 }
                 Text {
@@ -334,7 +335,7 @@ cat -- "$snap"', "_", readFor, String(root.scriptLimit)]
                     text: root.script
                     textFormat: Text.PlainText
                     elide: Text.ElideMiddle
-                    color: Color.menu.text
+                    color: Commons.Color.menu.text
                     opacity: 0.55
                     font { family: Style.font.family; pixelSize: Style.font.caption }
                 }
@@ -352,7 +353,7 @@ cat -- "$snap"', "_", readFor, String(root.scriptLimit)]
                         text: root.scriptState === "ok" ? root.scriptContents : root.scriptNote
                         textFormat: Text.PlainText
                         wrapMode: Text.WrapAnywhere
-                        color: Color.menu.text
+                        color: Commons.Color.menu.text
                         opacity: 0.85
                         font { family: Style.font.family; pixelSize: Style.font.caption }
                     }
@@ -376,7 +377,7 @@ cat -- "$snap"', "_", readFor, String(root.scriptLimit)]
                     : root.status || "Use puts it on slot " + (root.slot + 1) + "; Save in the drawer keeps it there."
                 wrapMode: Text.Wrap
                 readonly property bool loud: !root.editing && (root.confirm.length > 0 || root.status.length > 0)
-                color: loud ? Color.accent : Color.menu.text
+                color: loud ? Commons.Color.accent : Commons.Color.menu.text
                 opacity: loud ? 1 : 0.55
                 font { family: Style.font.menuFamily; pixelSize: Style.font.caption }
             }
@@ -387,12 +388,12 @@ cat -- "$snap"', "_", readFor, String(root.scriptLimit)]
                     text: "Save"
                     iconText: "󰆓"
                     bordered: true
-                    foreground: Color.menu.text
+                    foreground: Commons.Color.menu.text
                     onClicked: root.finishEditing()
                 }
                 Button {
                     text: "Cancel"
-                    foreground: Color.menu.text
+                    foreground: Commons.Color.menu.text
                     onClicked: root.stopEditing()
                 }
             }
@@ -405,13 +406,13 @@ cat -- "$snap"', "_", readFor, String(root.scriptLimit)]
                     bordered: true
                     enabled: root.armed
                     opacity: enabled ? 1 : 0.45
-                    foreground: Color.menu.text
+                    foreground: Commons.Color.menu.text
                     onClicked: if (root.armed) root.confirmed()
                 }
                 Button {
                     text: "No"
                     iconText: "󰅖"
-                    foreground: Color.menu.text
+                    foreground: Commons.Color.menu.text
                     onClicked: root.closeRequested()
                 }
             }
@@ -421,31 +422,31 @@ cat -- "$snap"', "_", readFor, String(root.scriptLimit)]
                 Button {
                     text: "Use on slot " + (root.slot + 1)
                     bordered: true
-                    foreground: Color.menu.text
+                    foreground: Commons.Color.menu.text
                     onClicked: root.use()
                 }
                 Button {
                     text: "Try it"
                     iconText: "󰐊"
-                    foreground: Color.menu.text
+                    foreground: Commons.Color.menu.text
                     onClicked: root.tryIt()
                 }
                 Button {
                     text: "Rename"
                     iconText: "󰏫"
-                    foreground: Color.menu.text
+                    foreground: Commons.Color.menu.text
                     onClicked: root.startEditing()
                 }
                 Button {
                     text: "Remove"
                     iconText: "󰆴"
-                    foreground: Color.menu.text
+                    foreground: Commons.Color.menu.text
                     onClicked: root.remove()
                 }
                 Button {
                     text: "Close"
                     iconText: "󰅖"
-                    foreground: Color.menu.text
+                    foreground: Commons.Color.menu.text
                     onClicked: root.closeRequested()
                 }
             }

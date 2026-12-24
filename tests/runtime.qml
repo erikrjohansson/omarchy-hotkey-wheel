@@ -177,7 +177,9 @@ ShellRoot {
         onTriggered: {
             check(wheel.actions[0].label === "Test action", "reload applies saved settings")
             check(!wheel.configError, "save has no error")
-            wheel.open('{"mode":"hold"}')
+            // In the screen's corner, so this wheel is clamped.
+            wheel.open(JSON.stringify({ mode: "hold", x: wheel.targetScreen.x + 10, y: wheel.targetScreen.y + 10 }))
+            check(wheel.centerX > wheel.originX && wheel.centerY > wheel.originY, "clamped before the window has its size")
             launch.start()
         }
     }
@@ -185,7 +187,6 @@ ShellRoot {
         id: launch; interval: 150
         onTriggered: {
             check(wheel.opened, "reopened")
-            // (The unmapped test panel is small, so this wheel is clamped.)
             wheel.point(wheel.originX + 5, wheel.originY + 5)
             check(wheel.selected === -1, "nothing picked before the pointer moves")
             wheel.point(wheel.centerX, wheel.centerY - wheel.radius * 0.7)

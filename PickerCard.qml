@@ -3,6 +3,7 @@ import QtQuick.Controls
 import Quickshell
 import Quickshell.Io
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "Actions.js" as Actions
 
@@ -13,8 +14,8 @@ import "Actions.js" as Actions
 BorderSurface {
     id: root
     radius: Style.cornerRadius
-    color: Color.menu.background
-    borderSpec: Border.surfaceSpec("menu", "border", Color.menu.border, Math.max(1, Style.space(2)))
+    color: Commons.Color.menu.background
+    borderSpec: Border.surfaceSpec("menu", "border", Commons.Color.menu.border, Math.max(1, Style.space(2)))
     padding: Style.spacing.panelPadding
     property bool opened: false
     property int slot: 0
@@ -429,13 +430,13 @@ printf "%s" "$text"']
                 Text {
                     text: root.current.icon
                     textFormat: Text.PlainText
-                    color: Color.menu.text
+                    color: Commons.Color.menu.text
                     font { family: Style.font.family; pixelSize: Style.font.title }
                 }
                 Text {
                     text: "Slot " + (root.slot + 1) + " · " + root.current.label
                     textFormat: Text.PlainText
-                    color: Color.menu.text
+                    color: Commons.Color.menu.text
                     font { family: Style.font.menuFamily; pixelSize: Style.font.title }
                 }
             }
@@ -444,7 +445,7 @@ printf "%s" "$text"']
                 options: root.tabs.map(function(t) { return { value: t.value, label: root.tabLabel(t), icon: t.icon } })
                 value: root.tab
                 focusable: false
-                foreground: Color.menu.text
+                foreground: Commons.Color.menu.text
                 fontFamily: Style.font.menuFamily
                 onChanged: function(value) { root.setTab(value) }
             }
@@ -453,7 +454,7 @@ printf "%s" "$text"']
                 id: searchField
                 width: parent.width
                 visible: !(root.tab === "custom" && root.creating)
-                foreground: Color.menu.text
+                foreground: Commons.Color.menu.text
                 placeholderText: root.tab === "apps" ? "Search apps…"
                     : root.tab === "omarchy" ? "Search Omarchy actions…"
                     : root.tab === "bindings" ? "Search keybindings…" : "Search custom actions…"
@@ -492,11 +493,11 @@ printf "%s" "$text"']
                 required property var modelData
                 required property int index
                 readonly property bool hot: index === root.cursor
-                readonly property color ink: hot ? Color.menu.selectedText : Color.menu.text
+                readonly property color ink: hot ? Commons.Color.menu.selectedText : Commons.Color.menu.text
                 width: list.width
                 height: list.rowHeight
                 radius: Style.cornerRadius
-                color: hot ? Color.menu.selectedBackground : "transparent"
+                color: hot ? Commons.Color.menu.selectedBackground : "transparent"
 
                 Text {
                     id: glyph
@@ -536,7 +537,7 @@ printf "%s" "$text"']
                     id: mark
                     anchors { right: parent.right; rightMargin: Style.spacing.md; verticalCenter: parent.verticalCenter }
                     text: modelData.command === root.current.command ? "󰄬" : ""
-                    color: Color.accent
+                    color: Commons.Color.accent
                     font { family: Style.font.family; pixelSize: Style.font.body }
                 }
                 MouseArea {
@@ -558,7 +559,7 @@ printf "%s" "$text"']
                     : root.tab === "bindings" && bindingList.running ? "Reading keybindings…"
                     : root.query ? "No matches for “" + root.query + "”" : "Nothing here yet."
                 textFormat: Text.PlainText
-                color: Color.menu.text
+                color: Commons.Color.menu.text
                 opacity: 0.6
                 font { family: Style.font.menuFamily; pixelSize: Style.font.body }
             }
@@ -583,18 +584,18 @@ printf "%s" "$text"']
                 Button {
                     text: "Custom actions"
                     iconText: "󰁍"
-                    foreground: Color.menu.text
+                    foreground: Commons.Color.menu.text
                     // Leaving on purpose, so the slot opens as usual again.
                     onClicked: { root.askedSlot = -1; root.setCreating(false) }
                 }
                 Text {
                     text: "󰐕  Create new action"
-                    color: Color.menu.text
+                    color: Commons.Color.menu.text
                     font { family: Style.font.menuFamily; pixelSize: Style.font.body; bold: true }
                 }
                 Text {
                     text: "Name and icon"
-                    color: Color.menu.text
+                    color: Commons.Color.menu.text
                     opacity: 0.7
                     font { family: Style.font.menuFamily; pixelSize: Style.font.caption }
                 }
@@ -604,7 +605,7 @@ printf "%s" "$text"']
                     TextField {
                         id: labelField
                         width: parent.width - iconField.width - parent.spacing
-                        foreground: Color.menu.text
+                        foreground: Commons.Color.menu.text
                         placeholderText: "Name"
                         maximumLength: 64
                         onAccepted: root.askSave()
@@ -612,7 +613,7 @@ printf "%s" "$text"']
                     TextField {
                         id: iconField
                         width: Style.space(124)
-                        foreground: Color.menu.text
+                        foreground: Commons.Color.menu.text
                         placeholderText: "Icon (auto)"
                         maximumLength: 16
                         onAccepted: root.askSave()
@@ -620,28 +621,28 @@ printf "%s" "$text"']
                 }
                 Text {
                     text: "What it does when you pick it (optional)"
-                    color: Color.menu.text
+                    color: Commons.Color.menu.text
                     opacity: 0.7
                     font { family: Style.font.menuFamily; pixelSize: Style.font.caption }
                 }
                 TextField {
                     id: descriptionField
                     width: parent.width
-                    foreground: Color.menu.text
+                    foreground: Commons.Color.menu.text
                     placeholderText: "e.g. Turns the webcam's background blur on or off"
                     maximumLength: Actions.descriptionLimit
                     onAccepted: root.askSave()
                 }
                 Text {
                     text: "Command"
-                    color: Color.menu.text
+                    color: Commons.Color.menu.text
                     opacity: 0.7
                     font { family: Style.font.menuFamily; pixelSize: Style.font.caption }
                 }
                 TextField {
                     id: commandField
                     width: parent.width
-                    foreground: Color.menu.text
+                    foreground: Commons.Color.menu.text
                     placeholderText: "Command (empty disables the slot)"
                     maximumLength: 4096
                     onAccepted: root.askSave()
@@ -655,7 +656,7 @@ printf "%s" "$text"']
                         text: "󰀦  " + modelData
                         textFormat: Text.PlainText
                         wrapMode: Text.Wrap
-                        color: Color.urgent
+                        color: Commons.Color.urgent
                         font { family: Style.font.menuFamily; pixelSize: Style.font.caption }
                     }
                 }
@@ -665,19 +666,19 @@ printf "%s" "$text"']
                         text: "Save it"
                         iconText: "󰆓"
                         bordered: true
-                        foreground: Color.menu.text
+                        foreground: Commons.Color.menu.text
                         onClicked: root.askSave()
                     }
                     Button {
                         text: "Try it"
                         iconText: "󰐊"
-                        foreground: Color.menu.text
+                        foreground: Commons.Color.menu.text
                         onClicked: root.askTry()
                     }
                     Button {
                         text: "Clear slot"
                         iconText: "󰅖"
-                        foreground: Color.menu.text
+                        foreground: Commons.Color.menu.text
                         onClicked: root.choose({ label: "Empty", icon: "󰐕", command: "" })
                     }
                 }
@@ -685,32 +686,32 @@ printf "%s" "$text"']
                     width: parent.width
                     text: "Try it and Save it first show you the command and its script to read. Save it puts it on slot " + (root.slot + 1) + " right away and keeps it under Custom actions."
                     wrapMode: Text.Wrap
-                    color: Color.menu.text
+                    color: Commons.Color.menu.text
                     opacity: 0.55
                     font { family: Style.font.menuFamily; pixelSize: Style.font.caption }
                 }
 
                 Item { width: 1; height: Style.spacing.md }
-                Rectangle { width: parent.width; height: 1; color: Color.menu.text; opacity: 0.15 }
+                Rectangle { width: parent.width; height: 1; color: Commons.Color.menu.text; opacity: 0.15 }
 
                 Text {
                     id: askHeader
                     text: "󰚩  Ask an agent"
-                    color: Color.menu.text
+                    color: Commons.Color.menu.text
                     font { family: Style.font.menuFamily; pixelSize: Style.font.body; bold: true }
                 }
                 Text {
                     width: parent.width
                     text: "Describe what you want and copy the prompt into Claude Code, Codex or any other agent. The agent's answer ends with a code block of four lines, Name to Command: copy it, and Paste answer fills in the fields above. Read it, then Try it or Save it."
                     wrapMode: Text.Wrap
-                    color: Color.menu.text
+                    color: Commons.Color.menu.text
                     opacity: 0.7
                     font { family: Style.font.menuFamily; pixelSize: Style.font.caption }
                 }
                 TextField {
                     id: requestField
                     width: parent.width
-                    foreground: Color.menu.text
+                    foreground: Commons.Color.menu.text
                     placeholderText: "What should this slot do? e.g. toggle webcam blur"
                     onAccepted: root.copyPrompt()
                 }
@@ -721,14 +722,14 @@ printf "%s" "$text"']
                         iconText: "󰆏"
                         bordered: true
                         enabled: !copier.running
-                        foreground: Color.menu.text
+                        foreground: Commons.Color.menu.text
                         onClicked: root.copyPrompt()
                     }
                     Button {
                         text: "Paste answer"
                         iconText: "󰆒"
                         enabled: !paster.running
-                        foreground: Color.menu.text
+                        foreground: Commons.Color.menu.text
                         onClicked: root.pasteAnswer()
                     }
                 }
@@ -738,7 +739,7 @@ printf "%s" "$text"']
                     text: root.customStatus
                     textFormat: Text.PlainText
                     wrapMode: Text.Wrap
-                    color: Color.accent
+                    color: Commons.Color.accent
                     font { family: Style.font.menuFamily; pixelSize: Style.font.caption }
                 }
             }

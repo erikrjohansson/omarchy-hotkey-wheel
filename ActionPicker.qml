@@ -2,6 +2,7 @@ import QtQuick
 import Quickshell
 import Quickshell.Wayland
 import qs.Commons
+import qs.Commons as Commons
 
 // Modal layer for the picker card and its details window. Clicking outside
 // the card closes only the picker, so the drawer underneath stays open;
@@ -32,7 +33,7 @@ Item {
         WlrLayershell.layer: WlrLayer.Overlay
         WlrLayershell.keyboardFocus: card.opened ? WlrKeyboardFocus.Exclusive : WlrKeyboardFocus.None
 
-        Rectangle { anchors.fill: parent; color: Color.menu.scrim }
+        Rectangle { anchors.fill: parent; color: Commons.Color.menu.scrim }
         MouseArea { anchors.fill: parent; onClicked: card.close() }
 
         PickerCard {
@@ -52,7 +53,7 @@ Item {
         Rectangle {
             anchors.fill: parent
             visible: card.details !== null
-            color: Color.menu.scrim
+            color: Commons.Color.menu.scrim
             MouseArea { anchors.fill: parent; onClicked: card.closeDetails() }
         }
 
