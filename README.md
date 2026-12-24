@@ -8,6 +8,8 @@ border and fonts.
 
 ![Hotkey Wheel open over the desktop, pointing at Browser](preview.png)
 
+![Holding the button opens the wheel, moving round it highlights each slot, and letting go on Terminal opens a terminal](preview.gif)
+
 ## Use
 
 Hold the button, point toward a slot and release to run it. Release where you
